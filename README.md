@@ -23,7 +23,7 @@ Módulo oficial de InnerOS para control, orquestación de iluminación escénica
 | `tacho_escalera` | Tacho Escalera (PAR 18x1W RGB) | 26 - 32 | 7 | Modo d (Dimmer + RGB + Strobe + Macro + Speed) |
 | `tacho_peces` | Tacho Peces (PAR 18x1W RGB) | 33 - 39 | 7 | Modo d (Dimmer + RGB + Strobe + Macro + Speed) |
 | `tacho_central` | Tacho Central (PAR RGBW + SMD) | 40 - 47 | 8 | Modo A (Dimmer + RGBW + Flash SMD Ring) |
-| `tacho_plantas` | Tacho Plantas (PAR 18x1W RGB) | 48 - 54 | 7 | Modo d (Dimmer + RGB + Strobe + Macro + Speed) |
+| `tacho_plantas` | Tacho Plantas (PAR 18x1W RGB) | 48 - 50 | 3 | RGB; brillo por software (calibrado 2026-11-29) |
 | `bola_disco` | Crystal Magic Ball Disco | 55 - 62 | 8 | Modo A (Dimmer + RGB + Strobe + Motor Rotación) |
 | `beam_02` | Mini Beam 02 RGBW 12W | 63 - 68 | 6 | Dimmer + Strobe + RGBW Pinspot |
 | `pulpo_02` | Pulpo 2 (Eurolite EL-LMH1240WB) | 69 - 87 | 19 | Moving Head Spider 2-Bar RGBW |
