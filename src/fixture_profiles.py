@@ -97,18 +97,17 @@ FIXTURES: List[Fixture] = [
         description="Center ambient PAR RGBW with integrated SMD flash ring"
     ),
 
-    # 6. Tacho Plantas (LED PAR 18x1W RGB, 7ch Modo d | Base: 48)
+    # 6. Tacho Plantas (RGB 3ch | Base: 48; owner-verified 2026-11-29)
     Fixture(
         id="tacho_plantas",
         name="Tacho Plantas (LED PAR 18x1W RGB)",
         base_channel=48,
-        num_channels=7,
+        num_channels=3,
         category="par_rgb",
         channels={
-            "master": 48, "red": 49, "green": 50, "blue": 51,
-            "strobe": 52, "macro": 53, "speed": 54
+            "red": 48, "green": 49, "blue": 50
         },
-        description="Par LED 18x1W illumination for plants area"
+        description="Plants PAR: RGB 3-channel mode; brightness scales RGB in software"
     ),
 
     # 7. Bola Disco (Crystal LED Magic Ball, 8ch Modo A | Base: 55)

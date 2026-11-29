@@ -113,6 +113,11 @@ class InnerOSDMXEngine:
 
         if "master" in fix.channels:
             self.node.set_channel(fix.channels["master"], master)
+        else:
+            # RGB-only fixtures have no physical dimmer. Scale each component
+            # instead of writing a fictitious master into their red channel.
+            level = max(0, min(255, int(master)))
+            r, g, b = (max(0, min(255, int(c))) * level // 255 for c in (r, g, b))
 
         if "red" in fix.channels:
             self.node.set_channel(fix.channels["red"], r)
@@ -129,10 +134,16 @@ class InnerOSDMXEngine:
             self.node.set_channel(fix.channels["b2"], b)
 
     def set_fixture_rgbw(self, fixture_id: str, r: int, g: int, b: int, w: int = 0, master: int = 255):
-        self.set_fixture_rgb(fixture_id, r, g, b, master)
         fix = self.fixtures.get(fixture_id)
         if not fix:
             return
+        if "master" not in fix.channels:
+            if not any(key in fix.channels for key in ("white", "w1", "w2")):
+                # The white palette uses W only. An RGB-only fixture must mix
+                # it on RGB, then apply the same virtual dimmer exactly once.
+                r, g, b = (max(c, w) for c in (r, g, b))
+            w = max(0, min(255, int(w))) * max(0, min(255, int(master))) // 255
+        self.set_fixture_rgb(fixture_id, r, g, b, master)
         if "white" in fix.channels:
             self.node.set_channel(fix.channels["white"], w)
         if "w1" in fix.channels:
